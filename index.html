@@ -1,8 +1,39 @@
 <!DOCTYPE html>
 <html>
     <head>
-            <titl>act10</title>
-              <script src="script.js"></script>
+        <title>act10</title>
+        <script>
+            function calculate() {
+                const num1 = parseFloat(document.getElementById('num1').value);
+                const num2 = parseFloat(document.getElementById('num2').value);
+                
+                if (isNaN(num1) || isNaN(num2)) {
+                    alert('Please enter valid numbers');
+                    return;
+                }
+                
+                const sum = num1 + num2;
+                const difference = num1 - num2;
+                const product = num1 * num2;
+                const quotient = num2 !== 0 ? (num1 / num2).toFixed(2) : 'undefined';
+                
+                const result = `
+                    <strong>Results:</strong><br>
+                    Addition: ${sum}<br>
+                    Subtraction: ${difference}<br>
+                    Multiplication: ${product}<br>
+                    Division: ${quotient}
+                `;
+                
+                document.getElementById('sum').innerHTML = result;
+            }
+
+            function clearFields() {
+                document.getElementById('num1').value = '';
+                document.getElementById('num2').value = '';
+                document.getElementById('sum').innerHTML = '';
+            }
+        </script>
     </head>
     <body>
         <h2>arithmetic op</h2>
